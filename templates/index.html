@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جستجوگر — Jostojugar Search</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- ===== نوار بالا ===== -->
+<header class="topbar">
+  <div class="topbar-start">
+    <button class="icon-btn" id="menuBtn" title="منو">☰</button>
+    <a href="#" class="top-link" data-i18n="about">درباره</a>
+    <a href="#" class="top-link" data-i18n="store">فروشگاه</a>
+  </div>
+  <div class="topbar-end">
+    <button class="lang-toggle" id="langToggle">English</button>
+    <button class="icon-btn" id="themeToggle" title="حالت تاریک">🌙</button>
+    <button class="icon-btn" id="adminBtn" title="مدیریت و خزنده">⚙️</button>
+    <button class="signin-btn" data-i18n="signin">ورود</button>
+  </div>
+</header>
+
+<!-- ===== نمای صفحه اصلی ===== -->
+<main id="homeView">
+  <div class="logo-wrap">
+    <h1 class="logo"><span class="l1">ج</span><span class="l2">س</span><span class="l3">ت</span><span class="l4">ج</span><span class="l5">و</span><span class="l6">گ</span><span class="l7">ر</span></h1>
+    <p class="logo-sub" data-i18n="tagline">موتور جستجوی دوزبانه — فارسی و انگلیسی</p>
+  </div>
+
+  <div class="search-box-wrap">
+    <form class="search-box" id="homeForm" autocomplete="off">
+      <button type="button" class="box-icon" id="homeSearchIcon" title="جستجو">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="#9aa0a6"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+      </button>
+      <input type="text" id="homeInput" data-i18n-ph="search_ph" placeholder="جستجو در وب...">
+      <button type="button" class="box-icon" id="clearBtn" title="پاک کردن" style="display:none">✕</button>
+      <button type="button" class="box-icon" id="micBtn" title="جستجوی صوتی">🎤</button>
+      <div class="suggest" id="homeSuggest"></div>
+    </form>
+  </div>
+
+  <div class="home-buttons">
+    <button class="g-btn" id="searchBtn" data-i18n="search_btn">جستجوی جستجوگر</button>
+    <button class="g-btn" id="luckyBtn" data-i18n="lucky_btn">شانسی هستم</button>
+  </div>
+
+  <p class="home-lang" id="homeLangLine"></p>
+</main>
+
+<!-- ===== نمای نتایج ===== -->
+<main id="resultsView" style="display:none">
+  <div class="results-header">
+    <a href="#" class="mini-logo" id="miniLogo">جستجوگر</a>
+    <form class="search-box small" id="resultsForm" autocomplete="off">
+      <input type="text" id="resultsInput">
+      <button type="button" class="box-icon" id="resultsClear">✕</button>
+      <button type="submit" class="box-icon" title="جستجو">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="#4285f4"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+      </button>
+      <div class="suggest" id="resultsSuggest"></div>
+    </form>
+    <div class="results-header-actions">
+      <button class="icon-btn" id="adminBtn2" title="مدیریت و خزنده">⚙️</button>
+      <button class="signin-btn" data-i18n="signin">ورود</button>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="all" data-i18n="tab_all">همه</button>
+    <button class="tab" data-tab="images" data-i18n="tab_images">تصاویر</button>
+    <button class="tab" data-tab="news" data-i18n="tab_news">اخبار</button>
+    <button class="tab" data-tab="videos" data-i18n="tab_videos">ویدیوها</button>
+    <span class="tab-spacer"></span>
+    <button class="tab" id="toolsBtn" data-i18n="tools">ابزارها</button>
+  </nav>
+
+  <div class="results-body">
+    <p class="result-stats" id="resultStats"></p>
+    <p class="did-you-mean" id="didYouMean" style="display:none"></p>
+    <div id="resultsList"></div>
+    <div class="pagination" id="pagination"></div>
+    <div class="related" id="relatedBox" style="display:none">
+      <h3 data-i18n="related">جستجوهای مرتبط</h3>
+      <div id="relatedList"></div>
+    </div>
+  </div>
+</main>
+
+<!-- ===== پنل مدیریت و خزنده ===== -->
+<section id="adminPanel" style="display:none">
+  <div class="admin-head">
+    <h2 data-i18n="admin_title">⚙️ مدیریت موتور جستجو و خزنده وب</h2>
+    <button class="icon-btn" id="closeAdmin">✕</button>
+  </div>
+
+  <div class="stats-grid" id="statsGrid"></div>
+
+  <div class="admin-grid">
+    <div class="card">
+      <h3>🕷️ <span data-i18n="crawler_title">خزنده وب (Crawler)</span></h3>
+      <p class="hint" data-i18n="crawler_hint">آدرس یک سایت را بدهید تا صفحاتش خوانده و ایندکس شود. مثال: example.com یا fa.wikipedia.org/wiki/پایتون</p>
+      <label data-i18n="crawl_url">آدرس سایت</label>
+      <input type="text" id="crawlUrl" placeholder="https://example.com" dir="ltr">
+      <div class="row">
+        <div>
+          <label data-i18n="depth">عمق خزش</label>
+          <select id="crawlDepth"><option value="0">0 — فقط همین صفحه</option><option value="1" selected>1 — صفحه + لینک‌ها</option><option value="2">2 — دو سطح</option></select>
+        </div>
+        <div>
+          <label data-i18n="max_pages">حداکثر صفحات</label>
+          <select id="crawlMax"><option value="5">5</option><option value="10" selected>10</option><option value="20">20</option><option value="30">30</option></select>
+        </div>
+      </div>
+      <button class="g-btn primary" id="crawlBtn" data-i18n="crawl_btn">شروع خزش و ایندکس</button>
+      <div class="quick-crawl">
+        <span data-i18n="try">امتحان کنید:</span>
+        <button class="chip" data-url="https://example.com">example.com</button>
+        <button class="chip" data-url="https://en.wikipedia.org/wiki/Python_(programming_language)">Python Wiki</button>
+        <button class="chip" data-url="https://fa.wikipedia.org/wiki/هوش_مصنوعی">هوش مصنوعی</button>
+      </div>
+      <pre class="crawl-log" id="crawlLog" style="display:none"></pre>
+    </div>
+
+    <div class="card">
+      <h3>➕ <span data-i18n="add_title">افزودن صفحه دستی</span></h3>
+      <label data-i18n="f_title">عنوان</label>
+      <input type="text" id="addTitle">
+      <label data-i18n="f_url">آدرس (اختیاری)</label>
+      <input type="text" id="addUrl" dir="ltr" placeholder="https://...">
+      <label data-i18n="f_content">متن صفحه</label>
+      <textarea id="addContent" rows="5"></textarea>
+      <button class="g-btn primary" id="addBtn" data-i18n="add_btn">افزودن به ایندکس</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📚 <span data-i18n="pages_title">صفحات ایندکس‌شده</span></h3>
+    <div class="pages-table-wrap"><table class="pages-table">
+      <thead><tr><th>#</th><th data-i18n="th_title">عنوان</th><th data-i18n="th_url">آدرس</th><th data-i18n="th_source">منبع</th><th data-i18n="th_words">کلمات</th><th></th></tr></thead>
+      <tbody id="pagesBody"></tbody>
+    </table></div>
+    <button class="g-btn danger" id="resetBtn" data-i18n="reset_btn">بازنشانی ایندکس (دیتای نمونه)</button>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-row">
+    <span data-i18n="country">ایران</span>
+    <span class="footer-sep"></span>
+    <a href="#" data-i18n="f_about">درباره</a><a href="#" data-i18n="f_ads">تبلیغات</a><a href="#" data-i18n="f_biz">کسب‌وکار</a>
+    <span class="footer-spacer"></span>
+    <a href="#" data-i18n="f_privacy">حریم خصوصی</a><a href="#" data-i18n="f_terms">شرایط</a><a href="#" data-i18n="f_settings">تنظیمات</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
